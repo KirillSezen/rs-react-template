@@ -1,6 +1,12 @@
+import type { Units } from './SearchBar';
 import WeekSchedule from './WeekSchedule';
 
-function WeatherCard() {
+interface WeatherCardProps {
+  query: string;
+  units: Units;
+}
+
+function WeatherCard({ query, units }: WeatherCardProps) {
   return (
     <section className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
       <div className="relative min-h-103.75 overflow-hidden rounded-[34px] bg-[#CBD9CB] p-7 shadow-[0_24px_70px_rgba(68,82,73,0.12)] sm:p-10">
@@ -9,7 +15,7 @@ function WeatherCard() {
         <div className="relative z-10 flex h-full flex-col justify-between gap-16">
           <div>
             <div className="mb-8 flex items-center gap-2 text-sm font-medium text-[#52655C]">
-              <span>Minsk</span>
+              <span>{query}</span>
               <span className="text-[#89978F]">•</span>
               <span>
                 {new Date().toLocaleDateString('en-US', {
@@ -23,7 +29,9 @@ function WeatherCard() {
               <span className="font-display text-[96px] leading-[0.8] tracking-[-0.07em] sm:text-[120px]">
                 -1
               </span>
-              <span className="ml-2 mt-1 text-3xl font-light text-[#506259]">°</span>
+              <span className="ml-2 mt-1 text-3xl font-light text-[#506259]">
+                °{units === 'metric' ? 'C' : 'F'}
+              </span>
             </div>
             <p className="mt-6 text-xl font-medium">Mostly sunny</p>
             <p className="mt-1 text-sm text-[#687A70]">Feels like 0° · H: 2° L: -2°</p>

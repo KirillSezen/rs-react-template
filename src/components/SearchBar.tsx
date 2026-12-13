@@ -2,13 +2,28 @@ import { useState } from 'react';
 
 export type Units = 'metric' | 'imperial';
 
-function SearchBar() {
+interface SearchBarProps {
+  onSearch: (query: string) => void;
+  onChangeUnits: (units: Units) => void;
+}
+
+function SearchBar({ onSearch, onChangeUnits }: SearchBarProps) {
   const [query, setQuery] = useState<string>('');
   const [units, setUnits] = useState<Units>('metric');
 
   const chooseCity = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (!query.trim()) return;
+
+    onSearch(query.trim());
     setQuery('');
+  };
+  const changeUnits = (nextUnits: Units) => {
+    if (units === nextUnits) return;
+
+    setUnits(nextUnits);
+    onChangeUnits(nextUnits);
   };
 
   return (
@@ -66,7 +81,7 @@ function SearchBar() {
           <button
             aria-pressed={units === 'metric'}
             className={`h-9 w-10 rounded-full transition ${units === 'metric' ? 'bg-[#435C50] text-white shadow-sm' : 'text-[#788179]'}`}
-            onClick={() => setUnits('metric')}
+            onClick={() => changeUnits('metric')}
             type="button"
           >
             °C
@@ -74,7 +89,7 @@ function SearchBar() {
           <button
             aria-pressed={units === 'imperial'}
             className={`h-9 w-10 rounded-full transition ${units === 'metric' ? 'text-[#788179]' : 'bg-[#435C50] text-white shadow-sm'}`}
-            onClick={() => setUnits('imperial')}
+            onClick={() => changeUnits('imperial')}
             type="button"
           >
             °F
