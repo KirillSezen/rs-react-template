@@ -23,3 +23,19 @@
 - **Decision & justification:** Unresolved (not student's call) — a reason for the component split was not elicited before implementation.
 - **Concepts explained:** A component can compose a separately defined child component to keep distinct UI sections separate.
 - **TODO:** Replace the `forecast` placeholder and decide whether the map button belongs in the finished layout.
+
+## 2026-12-13 — Next-hours layout
+
+- **Did:** Added a separate `NextHours` section below the main weather and weekly forecast panels, with a heading, summary line, and hourly forecast area.
+- **Options considered:** Keep the hourly section in `WeatherCard` or give it a separate component, following the sketch's separate `NextHours` section. For the forecast layout, account for the current hour plus the next five hours.
+- **Decision & justification:** Chose a separate `NextHours` component to match the sketch; it will show the current hour plus five upcoming hours.
+- **Concepts explained:** The current hour plus five upcoming hours requires six slots.
+- **TODO:** Replace the `hours forecast` placeholder and adjust the five-column grid to represent all six planned slots.
+
+## 2026-12-13 — Search weather fetch plan
+
+- **Did:** Planned the search request flow and wired `SearchBar` callbacks for submitted city and selected units through `App` to `WeatherCard`; the API requests and loading/error states are still pending.
+- **Options considered:** Keep search values in `SearchBar` and pass a submit callback upward, or lift the values into `App`; use Open-Meteo, another key-free API, or a local mock; abort an outdated request or ignore its stale response. Reviewed `docs/TASK.md` → Features 3 and 6 and `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** Keep input and units state in `SearchBar` and pass submission to its parent to keep `App.tsx` clean and the search state near its controls. Use Open-Meteo, first looking up city coordinates and then requesting weather for those coordinates to provide data to the weather display components. Declined — chose to abort an in-flight request but gave no reason; justification still owed.
+- **Concepts explained:** Fetch failures should be caught in the request flow and represented as user-facing error state. Error Boundaries catch rendering errors; they do not catch rejected fetch promises or event-handler errors.
+- **TODO:** Implement the request lifecycle in small steps, including loading feedback, readable errors, and abort cleanup; abort-choice justification still owed.
