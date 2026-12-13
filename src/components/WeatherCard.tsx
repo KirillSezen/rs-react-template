@@ -1,5 +1,9 @@
+import { useEffect, useState } from 'react';
 import type { Units } from './SearchBar';
 import WeekSchedule from './WeekSchedule';
+import { parseLocation, parseWeather } from '../utils/parseWeather';
+import { weatherCodes, type WeatherData } from '../types/weather';
+import { Spinner } from './Spinner';
 
 interface WeatherCardProps {
   query: string;
@@ -7,6 +11,66 @@ interface WeatherCardProps {
 }
 
 function WeatherCard({ query, units }: WeatherCardProps) {
+  const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function fetchWeatherByCity() {
+      setLoading(true);
+      setError(null);
+
+      try {
+        const geoRes = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query.trim())}&count=10&language=en&format=json`,
+          { signal: controller.signal },
+        );
+        if (!geoRes.ok) throw new Error('Failed to search city');
+
+        const geoData: unknown = await geoRes.json();
+        const location = parseLocation(geoData, query);
+
+        if (!location) {
+          throw new Error(`City "${query}" not found`);
+        }
+
+        const unitParams =
+          units === 'imperial' ? '&temperature_unit=fahrenheit&wind_speed_unit=mph' : '';
+
+        const weatherRes = await fetch(
+          `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code&daily=sunrise,temperature_2m_min,temperature_2m_max${unitParams}&timezone=auto`,
+          { signal: controller.signal },
+        );
+        if (!weatherRes.ok) throw new Error('Failed to fetch weather data');
+
+        const weatherJson: unknown = await weatherRes.json();
+        const parsedWeather = parseWeather(weatherJson, location);
+
+        setWeather(parsedWeather);
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return;
+        setError((err as Error).message || 'Something went wrong');
+        setWeather(null);
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchWeatherByCity();
+
+    return () => controller.abort();
+  }, [query, units]);
+
+  if (loading) {
+    return <Spinner label={`Loading weather for ${query}...`} />;
+  }
+  if (error) return <p className="text-red-500">{error}</p>;
+  if (!weather) return null;
+
   return (
     <section className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
       <div className="relative min-h-103.75 overflow-hidden rounded-[34px] bg-[#CBD9CB] p-7 shadow-[0_24px_70px_rgba(68,82,73,0.12)] sm:p-10">
@@ -15,7 +79,9 @@ function WeatherCard({ query, units }: WeatherCardProps) {
         <div className="relative z-10 flex h-full flex-col justify-between gap-16">
           <div>
             <div className="mb-8 flex items-center gap-2 text-sm font-medium text-[#52655C]">
-              <span>{query}</span>
+              <span>
+                {weather.city}, {weather.country}
+              </span>
               <span className="text-[#89978F]">•</span>
               <span>
                 {new Date().toLocaleDateString('en-US', {
@@ -27,14 +93,17 @@ function WeatherCard({ query, units }: WeatherCardProps) {
             </div>
             <div className="flex items-start">
               <span className="font-display text-[96px] leading-[0.8] tracking-[-0.07em] sm:text-[120px]">
-                -1
+                {weather.temperature}
               </span>
               <span className="ml-2 mt-1 text-3xl font-light text-[#506259]">
                 °{units === 'metric' ? 'C' : 'F'}
               </span>
             </div>
-            <p className="mt-6 text-xl font-medium">Mostly sunny</p>
-            <p className="mt-1 text-sm text-[#687A70]">Feels like 0° · H: 2° L: -2°</p>
+            <p className="mt-6 text-xl font-medium">{weatherCodes[weather.weatherCode]}</p>
+            <p className="mt-1 text-sm text-[#687A70]">
+              Feels like {weather.apparentTemperature}° · H: {weather.maxTemperature}° L:{' '}
+              {weather.minTemperature}°
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#52655C]">
@@ -53,7 +122,7 @@ function WeatherCard({ query, units }: WeatherCardProps) {
                 <path d="M3 8h11c2.5 0 2.5-4 0-4-1 0-1.8.5-2.2 1.2" />
                 <path d="M3 12h16c2.7 0 2.7 4 0 4-1 0-1.8-.5-2.2-1.2M3 16h8" />
               </svg>
-              12 km/h
+              {weather.windSpeed} {units === 'metric' ? 'km/h' : 'mph'}
             </span>
             <span className="flex items-center gap-2">
               <svg
@@ -69,7 +138,7 @@ function WeatherCard({ query, units }: WeatherCardProps) {
               >
                 <path d="M12 2S6 9.1 6 14a6 6 0 0 0 12 0c0-4.9-6-12-6-12Z" />
               </svg>
-              48%
+              {weather.humidity}%
             </span>
             <span className="flex items-center gap-2">
               <svg
@@ -85,7 +154,7 @@ function WeatherCard({ query, units }: WeatherCardProps) {
               >
                 <path d="M4 18h16M6 14a6 6 0 0 1 12 0M12 2v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1" />
               </svg>
-              5:41 AM
+              {weather.sunriseTime} {Number(weather.sunriseTime.slice(0, 2)) >= 12 ? 'PM' : 'AM'}
             </span>
           </div>
         </div>
