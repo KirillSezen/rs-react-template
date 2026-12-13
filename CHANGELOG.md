@@ -14,4 +14,12 @@
 - **Options considered:** Build semantic structure first and style afterward, or add styling alongside each component. Weighed how easily the result can be compared with the sketch, adjusted, and checked at narrow widths; reviewed `docs/TASK.md` → Technical Requirements and Feature 2.
 - **Decision & justification:** Style as I build because it's convenient and I can see how it looks with styles.
 - **Concepts explained:** None.
-- **TODO:** Build the page skeleton from the sketch, styling each piece as it is added.
+- **TODO:** Replace the WeekSchedule forecast placeholder and decide whether the map button belongs in the finished layout.
+
+## 2026-12-13 — Weather and weekly forecast layout
+
+- **Did:** Added a current-weather panel in `WeatherCard` and moved the weekly forecast panel into `WeekSchedule`, styling both as part of the page layout.
+- **Options considered:** Keep both panels in one component or separate the weekly schedule into its own component. The sketch listed `WeatherCard` and `WeekShedule` separately; the student implemented them as separate components.
+- **Decision & justification:** Unresolved (not student's call) — a reason for the component split was not elicited before implementation.
+- **Concepts explained:** A component can compose a separately defined child component to keep distinct UI sections separate.
+- **TODO:** Replace the `forecast` placeholder and decide whether the map button belongs in the finished layout.
