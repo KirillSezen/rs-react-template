@@ -1,8 +1,10 @@
 import { useState } from 'react';
 
+export type Units = 'metric' | 'imperial';
+
 function SearchBar() {
-  const [celsius, setCelsius] = useState(true);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState<string>('');
+  const [units, setUnits] = useState<Units>('metric');
 
   const chooseCity = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,17 +64,17 @@ function SearchBar() {
 
         <div className="flex rounded-full border border-[#DBD5C9] bg-[#FCF9F3]/80 p-1 text-xs font-semibold">
           <button
-            aria-pressed={celsius}
-            className={`h-9 w-10 rounded-full transition ${celsius ? 'bg-[#435C50] text-white shadow-sm' : 'text-[#788179]'}`}
-            onClick={() => setCelsius(true)}
+            aria-pressed={units === 'metric'}
+            className={`h-9 w-10 rounded-full transition ${units === 'metric' ? 'bg-[#435C50] text-white shadow-sm' : 'text-[#788179]'}`}
+            onClick={() => setUnits('metric')}
             type="button"
           >
             °C
           </button>
           <button
-            aria-pressed={!celsius}
-            className={`h-9 w-10 rounded-full transition ${celsius ? 'text-[#788179]' : 'bg-[#435C50] text-white shadow-sm'}`}
-            onClick={() => setCelsius(false)}
+            aria-pressed={units === 'imperial'}
+            className={`h-9 w-10 rounded-full transition ${units === 'metric' ? 'text-[#788179]' : 'bg-[#435C50] text-white shadow-sm'}`}
+            onClick={() => setUnits('imperial')}
             type="button"
           >
             °F
