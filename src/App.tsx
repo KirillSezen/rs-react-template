@@ -1,4 +1,5 @@
 import SearchBar from './components/SearchBar';
+import WeatherCard from './components/WeatherCard';
 
 /**
  * Placeholder starting point.
@@ -13,6 +14,7 @@ export function App() {
     <main className="min-h-screen overflow-hidden bg-[#F4EFE6] text-[#29352F]">
       <div className="relative mx-auto w-full max-w-330 px-5 py-6 sm:px-8 lg:px-12 lg:py-9">
         <SearchBar />
+        <WeatherCard />
       </div>
     </main>
   );

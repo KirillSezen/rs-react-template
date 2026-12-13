@@ -1,0 +1,98 @@
+import WeekSchedule from './WeekSchedule';
+
+function WeatherCard() {
+  return (
+    <section className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="relative min-h-103.75 overflow-hidden rounded-[34px] bg-[#CBD9CB] p-7 shadow-[0_24px_70px_rgba(68,82,73,0.12)] sm:p-10">
+        <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border-44 border-[#E8D7AE]/50" />
+        <div className="absolute -bottom-28 right-10 h-64 w-64 rounded-full bg-[#B9CAB9]/65" />
+        <div className="relative z-10 flex h-full flex-col justify-between gap-16">
+          <div>
+            <div className="mb-8 flex items-center gap-2 text-sm font-medium text-[#52655C]">
+              <span>Minsk</span>
+              <span className="text-[#89978F]">•</span>
+              <span>
+                {new Date().toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </span>
+            </div>
+            <div className="flex items-start">
+              <span className="font-display text-[96px] leading-[0.8] tracking-[-0.07em] sm:text-[120px]">
+                -1
+              </span>
+              <span className="ml-2 mt-1 text-3xl font-light text-[#506259]">°</span>
+            </div>
+            <p className="mt-6 text-xl font-medium">Mostly sunny</p>
+            <p className="mt-1 text-sm text-[#687A70]">Feels like 0° · H: 2° L: -2°</p>
+          </div>
+
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-sm text-[#52655C]">
+            <span className="flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                viewBox="0 0 24 24"
+                width="18"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.7"
+              >
+                <path d="M3 8h11c2.5 0 2.5-4 0-4-1 0-1.8.5-2.2 1.2" />
+                <path d="M3 12h16c2.7 0 2.7 4 0 4-1 0-1.8-.5-2.2-1.2M3 16h8" />
+              </svg>
+              12 km/h
+            </span>
+            <span className="flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                viewBox="0 0 24 24"
+                width="18"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.7"
+              >
+                <path d="M12 2S6 9.1 6 14a6 6 0 0 0 12 0c0-4.9-6-12-6-12Z" />
+              </svg>
+              48%
+            </span>
+            <span className="flex items-center gap-2">
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="18"
+                viewBox="0 0 24 24"
+                width="18"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="1.7"
+              >
+                <path d="M4 18h16M6 14a6 6 0 0 1 12 0M12 2v3M4.2 6.2l2.1 2.1M19.8 6.2l-2.1 2.1" />
+              </svg>
+              5:41 AM
+            </span>
+          </div>
+        </div>
+
+        <div className="absolute bottom-16 right-5 hidden sm:block md:right-14">
+          <div className="relative h-36 w-44">
+            <div className="absolute right-4 top-0 h-24 w-24 rounded-full bg-[#E6B864] shadow-[0_0_50px_rgba(230,184,100,0.25)]" />
+            <div className="absolute bottom-2 left-0 h-20 w-36 rounded-full bg-[#F4F0E7]/95 shadow-[0_10px_30px_rgba(82,101,92,0.1)] before:absolute before:-top-8 before:left-7 before:h-20 before:w-20 before:rounded-full before:bg-[#F4F0E7] after:absolute after:-top-3 after:right-5 after:h-16 after:w-16 after:rounded-full after:bg-[#F4F0E7]" />
+          </div>
+        </div>
+      </div>
+
+      <WeekSchedule />
+    </section>
+  );
+}
+
+export default WeatherCard;
