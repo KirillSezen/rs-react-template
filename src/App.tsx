@@ -1,3 +1,5 @@
+import SearchBar from './components/SearchBar';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +10,10 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
+    <main className="min-h-screen overflow-hidden bg-[#F4EFE6] text-[#29352F]">
+      <div className="relative mx-auto w-full max-w-330 px-5 py-6 sm:px-8 lg:px-12 lg:py-9">
+        <SearchBar />
+      </div>
     </main>
   );
 }
