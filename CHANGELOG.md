@@ -34,8 +34,52 @@
 
 ## 2026-12-13 — Search weather fetch plan
 
-- **Did:** Planned the search request flow and wired `SearchBar` callbacks for submitted city and selected units through `App` to `WeatherCard`; the API requests and loading/error states are still pending.
+- **Did:** Wired `SearchBar` callbacks for submitted city and selected units through `App` to `WeatherCard`. Added Open-Meteo geocoding and weather requests, response parsing, abort cleanup, loading spinner, and user-facing error state.
 - **Options considered:** Keep search values in `SearchBar` and pass a submit callback upward, or lift the values into `App`; use Open-Meteo, another key-free API, or a local mock; abort an outdated request or ignore its stale response. Reviewed `docs/TASK.md` → Features 3 and 6 and `docs/hooks.md` → Basic Hooks (`useEffect`).
 - **Decision & justification:** Keep input and units state in `SearchBar` and pass submission to its parent to keep `App.tsx` clean and the search state near its controls. Use Open-Meteo, first looking up city coordinates and then requesting weather for those coordinates to provide data to the weather display components. Declined — chose to abort an in-flight request but gave no reason; justification still owed.
-- **Concepts explained:** Fetch failures should be caught in the request flow and represented as user-facing error state. Error Boundaries catch rendering errors; they do not catch rejected fetch promises or event-handler errors.
-- **TODO:** Implement the request lifecycle in small steps, including loading feedback, readable errors, and abort cleanup; abort-choice justification still owed.
+- **Concepts explained:** Fetch failures should be caught in the request flow and represented as user-facing error state. Error Boundaries catch rendering errors; they do not catch rejected fetch promises or event-handler errors. Response arrays are checked for non-empty values before reading their first item.
+- **TODO:** Add mocked tests for request success, errors, loading, and abort cleanup; abort-choice justification still owed.
+
+## 2026-12-13 — Saved locations design
+
+- **Did:** Replaced the weekly schedule panel with a saved-locations list. Added save, remove, and per-item refetch handlers using `useState`; moved units to a single state value in `App`, and moved item refetch into a cleanup-aware effect with response parsing.
+- **Options considered:** Repurpose the `WeekSchedule` area for saved locations or keep the forecast and add a separate saved-locations section. For collection state, use `useState` or `useReducer`; considered add/remove/refetch lifecycle updates and isolated testability. Read `docs/TASK.md` → Feature 4 and `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Replace the weekly schedule with saved locations so the list is near the main weather card and because `NextHours` still shows forecast information. Use `useState` because it feels more familiar and keeps the project consistent with its existing state usage.
+- **Concepts explained:** None.
+- **TODO:** Persist the list and add tests for pure update logic and visible behavior; consider the coordinate-based ID precision and remove or implement the map button.
+- **Skills used:** /review
+
+## 2026-12-14 — Saved-list heading and icon
+
+- **Did:** Removed the repeated small heading and changed the inert map button into a decorative icon container.
+- **Options considered:** Keep both heading labels or use one; make the map icon interactive or decorative. Considered repeated text and whether the icon has an action.
+- **Decision & justification:** Keep one heading to remove repetition; use a `div` for the icon because it is decorative and has no action.
+- **Concepts explained:** None.
+- **TODO:** Decide coordinate precision for saved-location IDs.
+- **Skills used:** /review
+
+## 2026-12-14 — Saved-location ID precision
+
+- **Did:** Set both saved-location ID calculations to four decimal places.
+- **Options considered:** Use four or five decimal places; compared their approximate geographic precision and considered what counts as a duplicate city location.
+- **Decision & justification:** Declined — chose four decimal places but gave no reason. Justification still owed.
+- **Concepts explained:** Four decimal places represent roughly 11 m of latitude; longitude spacing varies by latitude.
+- **TODO:** Student to provide a one-line reason for using four decimal places.
+- **Skills used:** /review
+
+## 2026-12-14 — Error Boundary and render-error trigger
+
+- **Did:** Added a class-based `ErrorBoundary` with fallback and retry UI, plus a `BuggyWidget` button that triggers a render error. Confirmed page-wide boundary scope and updated the trigger label to “Demo Error Button”.
+- **Options considered:** Boundary placement depends on which subtree should be isolated and what recovery the fallback should offer. Reviewed `docs/README.md` → Error Boundary link.
+- **Decision & justification:** Keep page-wide recovery because it looks better; keep both `hasError` and `error` because they serve different purposes; change the trigger label to “Demo Error Button” because it feels clearer.
+- **Concepts explained:** Error Boundaries catch render errors in descendants, not errors from fetch promises or event handlers.
+- **TODO:** Add behavior-focused tests for the fallback and recovery.
+- **Skills used:** /review
+
+## 2026-12-14 — NextHours removal
+
+- **Did:** Removed `NextHours.tsx` and its use from `App.tsx`; student confirmed the removal was intentional.
+- **Options considered:** Keep or remove the forecast section; the reason for the removal was not asked in this review.
+- **Decision & justification:** Unresolved (not student's call) — intentional removal confirmed, but the reason was not elicited.
+- **Concepts explained:** None.
+- **TODO:** None.
