@@ -5,6 +5,8 @@ import type { SavedLocation, Units } from './types/weather';
 import SavedLocationsList from './components/SavedLocation';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { BuggyWidget } from './components/BuggyWidget';
+import { useLocalStorage } from './hooks/useLocalStorage';
+import { isValidSavedLocation } from './utils/parseWeather';
 
 /**
  * Placeholder starting point.
@@ -14,12 +16,28 @@ import { BuggyWidget } from './components/BuggyWidget';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
+
+function sanitizeSavedLocations(raw: unknown): SavedLocation[] {
+  if (!Array.isArray(raw)) return [];
+
+  return raw
+    .filter((item: unknown): item is SavedLocation => isValidSavedLocation(item))
+    .map((item) => ({
+      ...item,
+      status: item.status === 'loading' ? (item.weather ? 'success' : 'idle') : item.status,
+    }));
+}
+
 export function App() {
   const [searchParams, setSearchParams] = useState<{ query: string }>({
     query: 'Moscow',
   });
   const [units, setUnits] = useState<Units>('metric');
-  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+  const [savedLocations, setSavedLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-app:saved-locations',
+    [],
+    sanitizeSavedLocations,
+  );
 
   const savedIds = savedLocations.map((loc) => loc.id);
 
