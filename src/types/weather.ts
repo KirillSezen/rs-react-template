@@ -1,9 +1,11 @@
 export interface GeocodingResult {
-  name?: string;
-  country?: string;
-  latitude?: number;
-  longitude?: number;
+  name: string;
+  country: string;
+  latitude: number;
+  longitude: number;
 }
+
+export type Units = 'metric' | 'imperial';
 
 export interface GeocodingResponse {
   results?: GeocodingResult[];
@@ -41,6 +43,19 @@ export interface WeatherData {
   humidity: number;
   weatherCode: keyof typeof weatherCodes;
   sunriseTime: string;
+}
+
+export type Status = 'idle' | 'loading' | 'success' | 'error';
+
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather?: { tempC: number; code: number; fetchedAt: number };
+  status: Status;
+  error?: string;
 }
 
 export const weatherCodes = {
