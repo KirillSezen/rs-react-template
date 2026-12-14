@@ -2,6 +2,7 @@ import {
   weatherCodes,
   type ForecastResponse,
   type GeocodingResponse,
+  type SavedLocation,
   type WeatherData,
 } from '../types/weather';
 
@@ -81,5 +82,34 @@ export function parseWeather(
     humidity: current.relative_humidity_2m,
     weatherCode: weatherCode,
     sunriseTime: String(daily.sunrise).slice(11, 16),
+  };
+}
+
+export function parseUpdate(data: unknown): NonNullable<SavedLocation['weather']> {
+  const forecast = data as ForecastResponse;
+
+  if (forecast?.error) {
+    throw new Error(forecast.reason || 'Weather API returned an error');
+  }
+
+  const current = forecast?.current;
+
+  if (
+    !current ||
+    typeof current.temperature_2m !== 'number' ||
+    typeof current.weather_code !== 'number'
+  ) {
+    throw new Error('Incomplete weather data received from server');
+  }
+
+  const weatherCode = String(current.weather_code);
+  if (!isWeatherCode(weatherCode)) {
+    throw new Error(`Unknown weather code received: ${weatherCode}`);
+  }
+
+  return {
+    tempC: current.temperature_2m,
+    code: current.weather_code,
+    fetchedAt: Date.now(),
   };
 }
