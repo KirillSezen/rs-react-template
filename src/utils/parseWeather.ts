@@ -154,3 +154,14 @@ export function isValidSavedLocation(item: unknown): item is SavedLocation {
 
   return true;
 }
+
+export function sanitizeSavedLocations(raw: unknown): SavedLocation[] {
+  if (!Array.isArray(raw)) return [];
+
+  return raw
+    .filter((item: unknown): item is SavedLocation => isValidSavedLocation(item))
+    .map((item) => ({
+      ...item,
+      status: item.status === 'loading' ? (item.weather ? 'success' : 'idle') : item.status,
+    }));
+}

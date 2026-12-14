@@ -6,7 +6,7 @@ import SavedLocationsList from './components/SavedLocation';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { BuggyWidget } from './components/BuggyWidget';
 import { useLocalStorage } from './hooks/useLocalStorage';
-import { isValidSavedLocation } from './utils/parseWeather';
+import { sanitizeSavedLocations } from './utils/parseWeather';
 
 /**
  * Placeholder starting point.
@@ -16,17 +16,6 @@ import { isValidSavedLocation } from './utils/parseWeather';
  * assistant, and build it in small, understood steps. Replace this component as
  * you go, and record each decision in CHANGELOG.md.
  */
-
-function sanitizeSavedLocations(raw: unknown): SavedLocation[] {
-  if (!Array.isArray(raw)) return [];
-
-  return raw
-    .filter((item: unknown): item is SavedLocation => isValidSavedLocation(item))
-    .map((item) => ({
-      ...item,
-      status: item.status === 'loading' ? (item.weather ? 'success' : 'idle') : item.status,
-    }));
-}
 
 export function App() {
   const [searchParams, setSearchParams] = useState<{ query: string }>({
