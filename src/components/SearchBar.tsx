@@ -1,15 +1,14 @@
 import { useState } from 'react';
-
-export type Units = 'metric' | 'imperial';
+import type { Units } from '../types/weather';
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
   onChangeUnits: (units: Units) => void;
+  units: Units;
 }
 
-function SearchBar({ onSearch, onChangeUnits }: SearchBarProps) {
+function SearchBar({ units, onSearch, onChangeUnits }: SearchBarProps) {
   const [query, setQuery] = useState<string>('');
-  const [units, setUnits] = useState<Units>('metric');
 
   const chooseCity = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -22,7 +21,6 @@ function SearchBar({ onSearch, onChangeUnits }: SearchBarProps) {
   const changeUnits = (nextUnits: Units) => {
     if (units === nextUnits) return;
 
-    setUnits(nextUnits);
     onChangeUnits(nextUnits);
   };
 
