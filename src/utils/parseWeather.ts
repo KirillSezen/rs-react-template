@@ -113,3 +113,44 @@ export function parseUpdate(data: unknown): NonNullable<SavedLocation['weather']
     fetchedAt: Date.now(),
   };
 }
+
+export function isValidSavedLocation(item: unknown): item is SavedLocation {
+  if (typeof item !== 'object' || item === null) {
+    return false;
+  }
+
+  const candidate = item as Record<string, unknown>;
+
+  const hasValidBaseFields =
+    typeof candidate.id === 'string' &&
+    typeof candidate.name === 'string' &&
+    typeof candidate.latitude === 'number' &&
+    typeof candidate.longitude === 'number' &&
+    (candidate.units === 'metric' || candidate.units === 'imperial') &&
+    (candidate.status === 'idle' ||
+      candidate.status === 'loading' ||
+      candidate.status === 'success' ||
+      candidate.status === 'error');
+
+  if (!hasValidBaseFields) return false;
+
+  if (candidate.weather !== undefined) {
+    if (typeof candidate.weather !== 'object' || candidate.weather === null) {
+      return false;
+    }
+    const weather = candidate.weather as Record<string, unknown>;
+    if (
+      typeof weather.tempC !== 'number' ||
+      typeof weather.code !== 'number' ||
+      typeof weather.fetchedAt !== 'number'
+    ) {
+      return false;
+    }
+  }
+
+  if (candidate.error !== undefined && typeof candidate.error !== 'string') {
+    return false;
+  }
+
+  return true;
+}
