@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import NextHours from './components/NextHours';
-import SearchBar, { type Units } from './components/SearchBar';
+import SearchBar from './components/SearchBar';
 import WeatherCard from './components/WeatherCard';
+import type { SavedLocation, Units } from './types/weather';
+import SavedLocationsList from './components/SavedLocation';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { BuggyWidget } from './components/BuggyWidget';
 
 /**
  * Placeholder starting point.
@@ -15,26 +18,61 @@ export function App() {
   const [searchParams, setSearchParams] = useState<{ query: string }>({
     query: 'Moscow',
   });
-  const [unitsParams, setUnitsParams] = useState<{ units: Units }>({ units: 'metric' });
+  const [units, setUnits] = useState<Units>('metric');
+  const [savedLocations, setSavedLocations] = useState<SavedLocation[]>([]);
+
+  const savedIds = savedLocations.map((loc) => loc.id);
 
   const handleSearch = (query: string) => {
     setSearchParams({ query });
   };
 
-  const handleUnitsChange = (units: Units) => {
-    setUnitsParams({ units });
+  const handleSaveLocation = (newItem: Omit<SavedLocation, 'id'>) => {
+    const id = `${newItem.latitude.toFixed(4)},${newItem.longitude.toFixed(4)}`;
+
+    setSavedLocations((prev) => {
+      const exists = prev.some((item) => item.id === id);
+      if (exists) {
+        return prev.map((item) => (item.id === id ? { ...newItem, id } : item));
+      }
+      return [{ ...newItem, id }, ...prev];
+    });
   };
+
+  const handleRemoveLocation = (id: string) => {
+    setSavedLocations((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  function handleUpdateLocation(id: string, patch: Partial<SavedLocation>) {
+    setSavedLocations((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, ...patch } : item)),
+    );
+  }
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#F4EFE6] text-[#29352F]">
       <div className="relative mx-auto w-full max-w-330 px-5 py-6 sm:px-8 lg:px-12 lg:py-9">
-        <SearchBar onSearch={handleSearch} onChangeUnits={handleUnitsChange} />
-        <WeatherCard query={searchParams.query} units={unitsParams.units} />
-        <NextHours />
-        <footer className="mt-6 flex items-center justify-between px-2 text-[11px] text-[#989B95]">
-          <span>Updated a few moments ago</span>
-          <span>Weather, at your pace.</span>
-        </footer>
+        <ErrorBoundary>
+          <SearchBar units={units} onSearch={handleSearch} onChangeUnits={setUnits} />
+          <BuggyWidget />
+          <div className="grid gap-3 lg:grid-cols-[1.25fr_0.75fr]">
+            <WeatherCard
+              query={searchParams.query}
+              units={units}
+              onSave={handleSaveLocation}
+              savedIds={savedIds}
+            />
+            <SavedLocationsList
+              locations={savedLocations}
+              onUpdate={handleUpdateLocation}
+              onRemove={handleRemoveLocation}
+            />
+          </div>
+          <footer className="mt-6 flex items-center justify-between px-2 text-[11px] text-[#989B95]">
+            <span>Updated a few moments ago</span>
+            <span>Weather, at your pace.</span>
+          </footer>
+        </ErrorBoundary>
       </div>
     </main>
   );

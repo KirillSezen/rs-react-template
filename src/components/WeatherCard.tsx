@@ -1,16 +1,23 @@
 import { useEffect, useState } from 'react';
-import type { Units } from './SearchBar';
-import WeekSchedule from './WeekSchedule';
 import { parseLocation, parseWeather } from '../utils/parseWeather';
-import { weatherCodes, type WeatherData } from '../types/weather';
+import {
+  weatherCodes,
+  type GeocodingResult,
+  type SavedLocation,
+  type Units,
+  type WeatherData,
+} from '../types/weather';
 import { Spinner } from './Spinner';
 
 interface WeatherCardProps {
   query: string;
   units: Units;
+  onSave: (location: Omit<SavedLocation, 'id'>) => void;
+  savedIds: string[];
 }
 
-function WeatherCard({ query, units }: WeatherCardProps) {
+function WeatherCard({ query, units, onSave, savedIds }: WeatherCardProps) {
+  const [location, setLocation] = useState<GeocodingResult | null>(null);
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +42,8 @@ function WeatherCard({ query, units }: WeatherCardProps) {
         if (!location) {
           throw new Error(`City "${query}" not found`);
         }
+
+        setLocation(location);
 
         const unitParams =
           units === 'imperial' ? '&temperature_unit=fahrenheit&wind_speed_unit=mph' : '';
@@ -69,31 +78,67 @@ function WeatherCard({ query, units }: WeatherCardProps) {
     return <Spinner label={`Loading weather for ${query}...`} />;
   }
   if (error) return <p className="text-red-500">{error}</p>;
-  if (!weather) return null;
+  if (!weather || !location) return null;
+
+  const currentId = `${location.latitude.toFixed(4)},${location.longitude.toFixed(4)}`;
+  const isAlreadySaved = savedIds.includes(currentId);
+
+  const handleSaveClick = () => {
+    const tempC = units === 'imperial' ? ((weather.temperature - 32) * 5) / 9 : weather.temperature;
+
+    onSave({
+      name: weather.country ? `${weather.city}, ${weather.country}` : weather.city,
+      latitude: location.latitude,
+      longitude: location.longitude,
+      units,
+      weather: {
+        tempC,
+        code: Number(weather.weatherCode),
+        fetchedAt: Date.now(),
+      },
+      status: 'success',
+    });
+  };
 
   return (
-    <section className="grid gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-      <div className="relative min-h-103.75 overflow-hidden rounded-[34px] bg-[#CBD9CB] p-7 shadow-[0_24px_70px_rgba(68,82,73,0.12)] sm:p-10">
+    <section>
+      <div className="relative h-120 min-h-103.75 overflow-hidden rounded-[34px] bg-[#CBD9CB] p-7 shadow-[0_24px_70px_rgba(68,82,73,0.12)] sm:p-10">
         <div className="absolute -right-24 -top-28 h-80 w-80 rounded-full border-44 border-[#E8D7AE]/50" />
         <div className="absolute -bottom-28 right-10 h-64 w-64 rounded-full bg-[#B9CAB9]/65" />
         <div className="relative z-10 flex h-full flex-col justify-between gap-16">
           <div>
-            <div className="mb-8 flex items-center gap-2 text-sm font-medium text-[#52655C]">
-              <span>
-                {weather.city}, {weather.country}
-              </span>
-              <span className="text-[#89978F]">•</span>
-              <span>
-                {new Date().toLocaleDateString('en-US', {
-                  weekday: 'long',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </span>
+            <div className="mb-8 flex justify-between items-center gap-2 text-sm font-medium text-[#52655C]">
+              <div>
+                <span>
+                  {weather.city}, {weather.country}
+                </span>
+                <span className="text-[#89978F]">•</span>
+                <span>
+                  {new Date().toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                  })}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSaveClick}
+                aria-pressed={isAlreadySaved}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                  isAlreadySaved
+                    ? 'border border-[#435C50] bg-[#EAEFE7] text-[#435C50]'
+                    : 'bg-[#435C50] text-white hover:bg-[#364B41]'
+                }`}
+              >
+                {isAlreadySaved ? 'Saved' : '+ Save location'}
+              </button>
             </div>
+
             <div className="flex items-start">
               <span className="font-display text-[96px] leading-[0.8] tracking-[-0.07em] sm:text-[120px]">
-                {weather.temperature}
+                {weather.temperature.toFixed(1)}
               </span>
               <span className="ml-2 mt-1 text-3xl font-light text-[#506259]">
                 °{units === 'metric' ? 'C' : 'F'}
@@ -166,8 +211,6 @@ function WeatherCard({ query, units }: WeatherCardProps) {
           </div>
         </div>
       </div>
-
-      <WeekSchedule />
     </section>
   );
 }
