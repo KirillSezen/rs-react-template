@@ -101,3 +101,19 @@
 - **Concepts explained:** Stored JSON is untrusted input and needs runtime validation because TypeScript types do not validate parsed values.
 - **TODO:** Add tests for the validator, custom hook, and invalid stored values.
 - **Skills used:** /review
+
+## 2026-12-14 — Unit tests and coverage check
+
+- **Did:** Reviewed and ran the Vitest suite: 14 tests passed across 4 files. Ran coverage: statements 82.91%, branches 71.75%, functions 86.2%, lines 85.39%.
+- **Options considered:** None.
+- **Decision & justification:** No design decision was made in this test-review step.
+- **Concepts explained:** Total coverage meets the task thresholds, while the Error Boundary fallback and recovery still need direct behavior tests.
+- **TODO:** Add tests for Error Boundary fallback/retry and consider renaming the misspelled test filenames for clarity.
+
+## 2026-12-14 — Error Boundary tests and test filenames
+
+- **Did:** Added Error Boundary fallback/retry and custom-fallback tests; corrected the test filenames. Ran the suite: 16 tests passed across 5 files.
+- **Options considered:** None.
+- **Decision & justification:** No design decision was made in this test-review step.
+- **Concepts explained:** Tests exercise the fallback and recovery through user-visible UI; coverage thresholds remain met.
+- **TODO:** Review remaining uncovered branches and add any tests needed for final task coverage.
