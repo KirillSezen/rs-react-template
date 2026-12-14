@@ -46,7 +46,7 @@
 - **Options considered:** Repurpose the `WeekSchedule` area for saved locations or keep the forecast and add a separate saved-locations section. For collection state, use `useState` or `useReducer`; considered add/remove/refetch lifecycle updates and isolated testability. Read `docs/TASK.md` → Feature 4 and `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
 - **Decision & justification:** Replace the weekly schedule with saved locations so the list is near the main weather card and because `NextHours` still shows forecast information. Use `useState` because it feels more familiar and keeps the project consistent with its existing state usage.
 - **Concepts explained:** None.
-- **TODO:** Persist the list and add tests for pure update logic and visible behavior; consider the coordinate-based ID precision and remove or implement the map button.
+- **TODO:** Add tests for pure update logic and visible behavior; consider the coordinate-based ID precision.
 - **Skills used:** /review
 
 ## 2026-12-14 — Saved-list heading and icon
@@ -83,3 +83,21 @@
 - **Decision & justification:** Unresolved (not student's call) — intentional removal confirmed, but the reason was not elicited.
 - **Concepts explained:** None.
 - **TODO:** None.
+
+## 2026-12-14 — Saved-locations persistence hook
+
+- **Did:** Added a generic `useLocalStorage` hook with lazy initialization, write-back effect, and an optional sanitizer; used it for the saved-locations array.
+- **Options considered:** A generic state-like hook returning value/setter or a saved-list-specific hook; accept parsed JSON directly or sanitize it before use. Read `docs/TASK.md` → Feature 5 and `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Declined — implemented the generic value/setter hook with an optional sanitizer but did not provide a reason for the interface or invalid-data behavior.
+- **Concepts explained:** None.
+- **TODO:** Validate the full `SavedLocation` shape in the sanitizer and add tests for the hook and stored-data handling.
+- **Skills used:** /review
+
+## 2026-12-14 — Saved-location storage validation
+
+- **Did:** Added `isValidSavedLocation` to validate required fields, status, optional cached weather, and optional error before stored entries enter state. The sanitizer filters `unknown` entries and resets interrupted `loading` items to a stable status.
+- **Options considered:** Accept parsed JSON directly or validate entries against the stored shape before using them; read `docs/TASK.md` → Features 4 and 5.
+- **Decision & justification:** Implemented validation and filtering in a reusable predicate; reason for this validation approach was not stated.
+- **Concepts explained:** Stored JSON is untrusted input and needs runtime validation because TypeScript types do not validate parsed values.
+- **TODO:** Add tests for the validator, custom hook, and invalid stored values.
+- **Skills used:** /review
