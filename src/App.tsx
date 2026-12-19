@@ -1,3 +1,6 @@
+import NavBar from './components/NavBar';
+import Hero from './components/Hero';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +11,12 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div className="flex min-h-screen flex-col">
+      <NavBar />
+      <Hero title="Character Catalog" label="Archive">
+        Meet the pirates, dreamers, and outlaws of the Grand Line. Every legend starts on the open
+        sea.
+      </Hero>
+    </div>
   );
 }
