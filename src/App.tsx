@@ -1,5 +1,8 @@
-import NavBar from './components/NavBar';
-import Hero from './components/Hero';
+import { Route, Routes } from 'react-router';
+import Layout from './components/Layout';
+import Catalog from './pages/Catalog';
+import NotFound from './pages/NotFound';
+import About from './pages/About';
 
 /**
  * Placeholder starting point.
@@ -11,12 +14,12 @@ import Hero from './components/Hero';
  */
 export function App() {
   return (
-    <div className="flex min-h-screen flex-col">
-      <NavBar />
-      <Hero title="Character Catalog" label="Archive">
-        Meet the pirates, dreamers, and outlaws of the Grand Line. Every legend starts on the open
-        sea.
-      </Hero>
-    </div>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Catalog />} />
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
