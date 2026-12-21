@@ -15,6 +15,7 @@ function CharacterDetail() {
 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const [character, setCharacter] = useState<Character | null>(null);
 
   useEffect(() => {
@@ -57,11 +58,11 @@ function CharacterDetail() {
     loadDetail();
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, retryCount]);
 
   if (isLoading) return <Spinner label="Loading character..." />;
   if (error) {
-    return <ErrorMessage message={error} onRetry={() => window.location.reload()} />;
+    return <ErrorMessage message={error} onRetry={() => setRetryCount((count) => count + 1)} />;
   }
   if (!character) return <NotFound />;
 

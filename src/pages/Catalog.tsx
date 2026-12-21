@@ -19,6 +19,7 @@ function Catalog() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [params, setParams] = useSearchParams();
+  const [retryCount, setRetryCount] = useState(0);
 
   const search = params.get('q') ?? '';
   const filter = params.get('race') ?? '';
@@ -89,7 +90,7 @@ function Catalog() {
     loadCharacters();
 
     return () => controller.abort();
-  }, [debounceQuery, filter]);
+  }, [debounceQuery, filter, retryCount]);
 
   function change(name: 'q' | 'race', value: string) {
     const next = new URLSearchParams(params);
@@ -236,7 +237,7 @@ function Catalog() {
         {isLoading ? (
           <Spinner label="Loading characters..." />
         ) : error ? (
-          <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+          <ErrorMessage message={error} onRetry={() => setRetryCount((count) => count + 1)} />
         ) : results.length > 0 ? (
           <ul className="mt-4 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {results.map((character) => (
