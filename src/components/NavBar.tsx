@@ -24,10 +24,8 @@ function NavBar() {
               strokeLinecap="round"
               strokeLinejoin="round"
             >
-              <>
-                <circle cx="12" cy="12" r="10" />
-                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
-              </>
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
             </svg>
           </span>
           <span className="font-display text-[24px] font-bold tracking-[-.04em] text-ocean">
