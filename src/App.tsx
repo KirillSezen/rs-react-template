@@ -3,6 +3,7 @@ import Layout from './components/Layout';
 import Catalog from './pages/Catalog';
 import NotFound from './pages/NotFound';
 import About from './pages/About';
+import CharacterDetail from './pages/CharacterDetail';
 
 /**
  * Placeholder starting point.
@@ -16,7 +17,13 @@ export function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Catalog />} />
+        <Route path="/" element={<Catalog />}>
+          <Route
+            index
+            element={<p className="mt-4 text-slate-600">Choose a character from the list</p>}
+          />
+          <Route path="characters/:id" element={<CharacterDetail />} />
+        </Route>
         <Route path="about" element={<About />} />
         <Route path="*" element={<NotFound />} />
       </Route>
