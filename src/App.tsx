@@ -1,3 +1,10 @@
+import { Route, Routes } from 'react-router';
+import Layout from './components/Layout';
+import Catalog from './pages/Catalog';
+import NotFound from './pages/NotFound';
+import About from './pages/About';
+import CharacterDetail from './pages/CharacterDetail';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +15,18 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Catalog />}>
+          <Route
+            index
+            element={<p className="mt-4 text-slate-600">Choose a character from the list</p>}
+          />
+          <Route path="characters/:id" element={<CharacterDetail />} />
+        </Route>
+        <Route path="about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   );
 }
