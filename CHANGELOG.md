@@ -61,3 +61,37 @@
 - **Did:** Reviewed the separation between route declarations in `App`, route-level pages in `src/pages`, and shared UI in `src/components`. Identified an unused ref in `Layout`.
 - **Concepts explained:** Route entries render pages. Shared UI can be composed by a layout or reused across pages. Components used only by the catalog can be kept alongside it as the feature grows.
 - **Skills used:** /composition-review
+
+## 2026-12-20 — Catalog URL schema
+
+- **Did:** Agreed on `/?page=2&q=a&race=humans` for the catalog and `/characters/:id?page=2&q=a&race=humans` for the catalog with character details open.
+- **Options considered:** Store the page number in the query string or in the path. Compared how each format restores the list and selected character from a shared URL and behaves with browser history. Reading in `docs/router.md` covered URL values and router hooks.
+- **Decision & justification:** Keep `page`, `q`, and `race` in the query string and the character ID in the path. I think this is the most convenient and practical option.
+- **Concepts explained:** Query parameters preserve the list state across navigation. The character ID identifies the detail view, which is rendered through a nested `Outlet` alongside the list.
+- **TODO:** Keep the page number explicit in the URL, reset it to `1` when the search changes, and preserve the query string when opening or closing the detail view.
+
+## 2026-12-21 — Character details and catalog components
+
+- **Did:** The student added the character detail view, extracted `Card`, `ErrorMessage`, `Portrait`, `Spinner`, and `Status`, moved the character and race types to `src/types/Character.ts`, and added `useDebounce` for search. The production build passed. Oxlint reported three errors, Oxfmt flagged two files, and the smoke test failed because the catalog heading is absent during the initial loading state.
+- **Concepts explained:** Sibling routes replace one another in the same outlet. A nested detail route can render alongside its parent list. Router state can carry navigation context, while query parameters preserve it in a copied URL.
+- **TODO:** Render details beside the list through a nested outlet, carry `page`, `q`, and `race` when opening and closing details, and keep `page=1` explicit. Keep search controls available while results load and use the debounced value consistently in the request. Address lint, formatting, and the smoke test before marking the features complete.
+- **Skills used:** /routing-review
+
+## 2026-12-21 — Catalog routing follow-up
+
+- **Did:** Verified that `characters/:id` is now nested under `Catalog`, detail links carry the current query string, and the return link reads it from the URL. The catalog adds `page=1` when missing and resets it on search changes. The request and local filtering both use the debounced query.
+- **TODO:** Position the detail panel beside the list on wide screens. Keep search controls mounted during loading and reconcile out-of-range page values with the URL. Remove the unused `from` prop that blocks the build, and address the remaining lint and formatting failures.
+- **Skills used:** /routing-review
+
+## 2026-12-21 — Catalog regression check
+
+- **Did:** Rechecked the detail route, URL synchronization, and search loading state. The catalog keeps the search controls mounted and normalizes the page parameter after loading. The unused `from` prop was removed. The production build, format check, and smoke test passed.
+- **TODO:** Place the detail outlet beside the results on wide screens. Verify that Back and Forward restore the page when the search or race changes, since page normalization can still see the previous result count. Fix the four Oxlint errors in `Catalog`, `CharacterDetail`, `Spinner`, and `Portrait`.
+- **Skills used:** /routing-review
+
+## 2026-12-21 — Detail panel placement
+
+- **Did:** The student kept the nested detail outlet below the character list. The latest pre-commit check, production build, and smoke test passed.
+- **Options considered:** Keep the panel below the list at all widths, or place it beside the list on wide screens and below it on narrow screens. Considered the space needed for character information and the wording of Feature 4 in `docs/TASK.md`.
+- **Decision & justification:** I chose to keep the panel below the list because the layout looks cleaner and gives me room for all the character information I want to show.
+- **TODO:** The panel is below the list, while Feature 4 asks for details beside it. The grading interpretation remains unconfirmed. Verify Back and Forward across changes to search or race filters.
