@@ -120,3 +120,21 @@
 
 - **Did:** The student changed both Retry actions to repeat the failed request in place and reduced the search debounce from 900 ms to 500 ms. The production build, lint, and formatting passed. All nine Vitest tests passed in both runs, with 89.74% statement coverage and all thresholds met. All four Playwright tests passed in headless Chromium against a fresh production build.
 - **TODO:** Verify the public deployment URL, the production SPA fallback, and the live link in the PR description.
+
+## 2026-12-21 — Scroll to character details
+
+- **Did:** The student added automatic scrolling after opening a character from the catalog. The card passes the scroll intent through router state. The detail view scrolls to its own ref and checks the reduced-motion preference. The production build, lint, and all four existing Playwright tests passed.
+- **Findings:** The RTL detail-navigation test failed because jsdom does not provide `window.matchMedia`. Oxfmt flagged `CharacterDetail.tsx`. The current Playwright spec does not assert the detail panel's position in the viewport.
+- **TODO:** Provide a `matchMedia` stub in the test environment, format `CharacterDetail.tsx`, and check switching between characters while the panel stays mounted.
+
+## 2026-12-21 — Scroll test follow-up
+
+- **Did:** The student added a `matchMedia` stub and formatted `CharacterDetail.tsx`. The production build and pre-commit check passed. All nine Vitest tests passed with and without coverage. Statement coverage reached 90.18%, and all configured thresholds passed.
+- **TODO:** Check rapid switching between characters. The scroll effect can still see the previous character before the next request enters its loading state.
+
+## 2026-12-21 — Full feature and penalty audit
+
+- **Did:** Reviewed all nine features and the penalty list. The local branch descends from `routing`. Husky pre-commit and the production build passed. All nine Vitest tests passed with 90.18% statement coverage and all thresholds met. All four Playwright scenarios passed in Chromium against a fresh Vite Preview build. The public list and detail API endpoints returned HTTP 200.
+- **Findings:** The main flows for Features 1, 2, and 5–9 are present. For Feature 3, page normalization can use the previous result count when browser history restores a different filter and page. For Feature 4, the chosen detail panel remains below the list, and the close link is only shown after a successful detail request. No code-level penalty was confirmed.
+- **TODO:** Verify the deployment URL, the production SPA fallback, and the PR target and description. The rationale for the RTL and E2E split and the E2E spec organization remains open from the earlier reviews.
+- **Skills used:** /review
