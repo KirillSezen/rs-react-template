@@ -6,6 +6,7 @@ import Card from '../components/Card';
 import { Spinner } from '../components/Spinner';
 import { ErrorMessage } from '../components/ErrorMessage';
 import { useDebounce } from '../hooks/useDebounce';
+import isCharacter from '../utils/isCharacter';
 
 const PAGE_SIZE = 6;
 const races = ['humans', 'giants', 'fish-men', 'merfolk', 'mink-tribe', 'dwarves', 'zombies'];
@@ -60,7 +61,12 @@ function Catalog() {
           throw new Error(`Request failed with status ${res.status}`);
         }
 
-        const data: Character[] = await res.json();
+        const raw: Character[] = await res.json();
+        if (!Array.isArray(raw)) {
+          throw new TypeError('Expected an array of characters');
+        }
+        const data = raw.filter(isCharacter);
+
         setMatches(
           data.filter(
             (character) =>
@@ -273,7 +279,7 @@ function Catalog() {
         {totalPages > 1 && (
           <nav
             aria-label="Catalog pagination"
-            className="mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-6"
+            className="mb-5 mt-8 flex flex-wrap items-center justify-center gap-2 border-t border-line pt-6"
           >
             <button
               className={`${pagination} border-line bg-surface hover:enabled:border-ocean`}
