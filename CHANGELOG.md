@@ -95,3 +95,28 @@
 - **Options considered:** Keep the panel below the list at all widths, or place it beside the list on wide screens and below it on narrow screens. Considered the space needed for character information and the wording of Feature 4 in `docs/TASK.md`.
 - **Decision & justification:** I chose to keep the panel below the list because the layout looks cleaner and gives me room for all the character information I want to show.
 - **TODO:** The panel is below the list, while Feature 4 asks for details beside it. The grading interpretation remains unconfirmed. Verify Back and Forward across changes to search or race filters.
+
+## 2026-12-21 — Playwright coverage for the catalog
+
+- **Did:** The student added four end-to-end scenarios covering pagination, opening and closing character details with the list still visible, search, and the 404 page. The spec uses inline locators and a shared API mock. All four tests passed in headless Chromium against a fresh production build served by Vite Preview.
+- **Decision & justification:** Unresolved (not student's call) — the suite was reviewed after implementation. The rationale for its organization has not been discussed.
+- **TODO:** The detail test starts on an unfiltered first page, so it does not verify that `page`, `q`, and `race` survive opening or closing a detail. The search test also starts on page one, so it does not verify the reset from page two.
+- **Skills used:** /e2e-review
+
+## 2026-12-21 — Vitest and React Testing Library coverage
+
+- **Did:** The student added nine tests using `MemoryRouter` and a mocked `fetch`. The suite covers routing, pagination, opening and closing details, direct detail URLs, search, error states, and the portrait fallback. All nine tests passed. V8 reported 90.78% statements, 72.85% branches, 93.18% functions, and 91.60% lines. All configured thresholds passed.
+- **Decision & justification:** Unresolved (not student's call) — the suite was reviewed after implementation. The rationale for the division between RTL and E2E coverage has not been discussed.
+- **TODO:** Format `src/App.test.tsx`. Strengthen the race filter assertion with mixed-race data and distinguish catalog errors from detail errors in the test name or assertions.
+
+## 2026-12-21 — Penalty audit
+
+- **Did:** Checked the source and dependencies against the penalty list. Found no explicit `any`, `@ts-ignore`, class components, or component libraries. The production build and lint passed. The decision log and four Playwright scenarios are present. The app and Playwright spec are unchanged since the successful end-to-end run.
+- **Findings:** The two retry buttons trigger a full page reload. No public deployment URL was found in the repository. The previous coverage run passed at 90.78% statements, but two audit runs failed in the search test. Oxfmt flagged `src/App.test.tsx`.
+- **TODO:** Stabilize the search test, format the spec, and verify the public deployment link and SPA fallback. Consider retrying the failed request in place to avoid a full page reload.
+- **Skills used:** /review
+
+## 2026-12-21 — Retry and search follow-up
+
+- **Did:** The student changed both Retry actions to repeat the failed request in place and reduced the search debounce from 900 ms to 500 ms. The production build, lint, and formatting passed. All nine Vitest tests passed in both runs, with 89.74% statement coverage and all thresholds met. All four Playwright tests passed in headless Chromium against a fresh production build.
+- **TODO:** Verify the public deployment URL, the production SPA fallback, and the live link in the PR description.
