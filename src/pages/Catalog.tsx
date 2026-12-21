@@ -24,7 +24,7 @@ function Catalog() {
   const filter = params.get('race') ?? '';
   const query = search.trim().toLowerCase();
 
-  const debounceQuery = useDebounce(query, 900);
+  const debounceQuery = useDebounce(query, 500);
 
   const searchInput = useRef<HTMLInputElement>(null);
   const resultsTop = useRef<HTMLDivElement>(null);
