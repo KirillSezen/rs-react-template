@@ -1,11 +1,7 @@
-import { useEffect } from 'react';
 import Hero from '../components/Hero';
 import { Link } from 'react-router';
 
 function NotFound() {
-  useEffect(() => {
-    document.title = 'Page Not Found';
-  }, []);
   return (
     <>
       <Hero title="Off the map" label="404 · Page not found">

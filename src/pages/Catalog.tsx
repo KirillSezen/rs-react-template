@@ -36,10 +36,6 @@ function Catalog() {
   const results = matches.slice(start, start + PAGE_SIZE);
 
   useEffect(() => {
-    document.title = 'One Piece Catalog';
-  }, []);
-
-  useEffect(() => {
     const controller = new AbortController();
 
     async function loadCharacters() {

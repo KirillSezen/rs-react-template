@@ -1,11 +1,7 @@
-import { useEffect } from 'react';
 import Hero from '../components/Hero';
 import { Link } from 'react-router';
 
 function About() {
-  useEffect(() => {
-    document.title = 'About the Catalog';
-  }, []);
   return (
     <>
       <Hero title="About the Archive" label="Behind">
