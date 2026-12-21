@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import NotFound from './NotFound';
 import type { Character } from '../types/Character';
@@ -17,6 +17,21 @@ function CharacterDetail() {
   const [error, setError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const [character, setCharacter] = useState<Character | null>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const shouldScroll = Boolean(
+    (location.state as { scrollToDetail?: boolean } | null)?.scrollToDetail,
+  );
+
+  useEffect(() => {
+    if (!shouldScroll || isLoading || !character) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    detailRef.current?.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }, [id, shouldScroll, isLoading, character]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -67,7 +82,7 @@ function CharacterDetail() {
   if (!character) return <NotFound />;
 
   return (
-    <div className="mx-auto w-full max-w-312 px-5 sm:px-8 xl:px-10' py-6 sm:py-9">
+    <div ref={detailRef} className="mx-auto w-full max-w-312 px-5 sm:px-8 xl:px-10' py-6 sm:py-9">
       <Link
         to={backTo}
         className="mb-5 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-ocean hover:underline"

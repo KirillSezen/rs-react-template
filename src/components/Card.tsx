@@ -11,7 +11,7 @@ function Card({ character }: { character: Character }) {
     <li className="min-w-0">
       <Link
         to={`/characters/${character.id}${queryString}`}
-        state={{ from: `/${queryString}` }}
+        state={{ from: `/${queryString}`, scrollToDetail: true }}
         className="group block h-full overflow-hidden rounded-xl border border-line bg-surface shadow-[0_2px_6px_-4px_#353b28a0] hover:border-[#829589] hover:shadow-md motion-safe:transition-shadow"
       >
         <Portrait character={character} />
