@@ -12,8 +12,40 @@ export interface Product {
 
 interface ProductsState {
   products: Product[];
+  quantities: Record<number, number>;
+  isBagOpen: boolean;
+  openBag: () => void;
+  closeBag: () => void;
+  setQuantity: (id: number, qty: number) => void;
+  increment: (id: number) => void;
+  decrement: (id: number) => void;
 }
 
-export const useProductsStore = create<ProductsState>(() => ({
+export const useProductsStore = create<ProductsState>((set) => ({
   products: productsData,
+  quantities: { 0: 1, 1: 1 },
+  isBagOpen: false,
+  openBag: () => set({ isBagOpen: true }),
+  closeBag: () => set({ isBagOpen: false }),
+  setQuantity: (id, qty) =>
+    set((state) => ({
+      quantities: {
+        ...state.quantities,
+        [id]: Math.max(0, qty),
+      },
+    })),
+  increment: (id) =>
+    set((state) => ({
+      quantities: {
+        ...state.quantities,
+        [id]: (state.quantities[id] ?? 0) + 1,
+      },
+    })),
+  decrement: (id) =>
+    set((state) => ({
+      quantities: {
+        ...state.quantities,
+        [id]: Math.max(0, (state.quantities[id] ?? 0) - 1),
+      },
+    })),
 }));
