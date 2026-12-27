@@ -1,16 +1,12 @@
-import { useState, type RefObject } from 'react';
 import { useProductsStore } from '../store/useProductsStore';
 import { useTheme } from '../context/ThemeContext';
 
-interface HeaderProps {
-  bagHeading: RefObject<HTMLHeadingElement | null>;
-}
-
-function Header({ bagHeading }: HeaderProps) {
-  const products = useProductsStore((state) => state.products);
+function Header() {
   const { dark, toggle } = useTheme();
 
-  const [quantities, _] = useState<Record<number, number>>({ 0: 1, 1: 1 });
+  const products = useProductsStore((state) => state.products);
+  const quantities = useProductsStore((state) => state.quantities);
+
   const items = products.filter((product) => (quantities[product.id] ?? 0) > 0);
   const count = items.reduce((sum, product) => sum + quantities[product.id], 0);
 
@@ -87,10 +83,8 @@ function Header({ bagHeading }: HeaderProps) {
               )}
             </svg>
           </button>
-          <button
-            type="button"
+          <div
             aria-label={`Go to your bag, ${count} ${count === 1 ? 'item' : 'items'}`}
-            onClick={() => bagHeading.current?.focus()}
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface px-3 text-sm font-semibold hover:bg-soft"
           >
             <svg
@@ -108,7 +102,7 @@ function Header({ bagHeading }: HeaderProps) {
               <path d="M9 10V6a3 3 0 0 1 6 0v4" />
             </svg>
             <span>{count}</span>
-          </button>
+          </div>
         </div>
       </div>
     </header>
