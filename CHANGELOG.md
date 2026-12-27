@@ -44,3 +44,46 @@
 - **Concepts explained:** The production entry point supplies the provider. A test that renders App directly must also supply the context.
 - **TODO:** Update the smoke test to render with the provider and assert against the current UI.
 - **Skills used:** /review
+
+## 2026-12-27 — Shared cart state review
+
+- **Did:** Verified in the built app with jsdom that adding, increasing, decreasing, and removing a product kept the Header count and both subtotals in sync. Build and format checks passed. Lint reported component length warnings, and the unit smoke test still failed because App was rendered without ThemeProvider.
+- **Options considered:** The earlier review discussed storing product IDs with quantities or storing product copies with quantities. See the Zustand and Selective subscriptions sections in `docs/state-management.md`.
+- **Decision & justification:** Unresolved (not student's call) — the implementation uses a map from product ID to quantity. The student's reason for this choice has not been recorded.
+- **Concepts explained:** Cart actions replace the quantities map and preserve the products array. The catalogue only subscribes to the products and the increment action. Programmatic clicks in jsdom do not verify browser visibility of controls inside a closed details element.
+- **TODO:** Make the quantity controls discoverable, review the cart's imperative DOM calls against the technical requirements, and update the smoke test.
+- **Skills used:** /review
+
+## 2026-12-27 — Cart state shape decision
+
+- **Did:** Recorded the rationale for the cart's existing product ID to quantity map.
+- **Options considered:** Product IDs with quantities or copies of product details with quantities. Compared data consistency, quantity lookup and update costs, and storage size.
+- **Decision & justification:** “I chose a map from product ID to quantity because it keeps product data consistent, makes quantity lookups and updates faster, and avoids duplicating product fields in the store or in localStorage when the cart is persisted.”
+- **Concepts explained:** The cart can look up quantities by ID and read product details from the catalogue.
+- **TODO:** Decide how to persist the cart for Feature 7.
+
+## 2026-12-27 — Cart summary and theme status
+
+- **Did:** Verified in jsdom that the built app keeps the cart at three items and $114.00 through the Shop, Our story, and Back to top fragment links. Rechecked the light to dark to light toggle and the button's pressed state. The build passed. The unit smoke test still renders App without ThemeProvider.
+- **Options considered:** Single-page navigation with anchors, React Router, or TanStack Router. Compare the navigation journey the app needs, implementation effort, and familiarity with the tools. See `docs/router.md` and Features 4 and 9 in `docs/TASK.md`.
+- **Decision & justification:** Unresolved (not student's call) — the current app uses anchors. The student's navigation choice and rationale are pending.
+- **Concepts explained:** Fragment navigation keeps the current app instance and in-memory cart. Persistence across reloads is a separate requirement.
+- **TODO:** Confirm the navigation approach, address the cart controls' direct DOM calls, and update the smoke test to include ThemeProvider.
+- **Skills used:** /review, /options
+
+## 2026-12-27 — Cart controls recheck and remaining features
+
+- **Did:** Confirmed that the cart no longer calls `focus()` or `showModal()`. In jsdom, the bag review opened and closed via its button, Escape, and the backdrop. Anchor navigation kept the cart at three items and $114.00. The Header count no longer acts as a navigation control. Build and format passed. Lint reported component length warnings. The Vitest coverage run failed because the smoke test renders App without ThemeProvider. The Playwright smoke spec failed on the old Mini-shop heading.
+- **Options considered:** Revisited Context and a dedicated store for Feature 6. Compared update frequency, the number of consumers, and whether consumers need selective subscriptions.
+- **Decision & justification:** Unresolved (not student's call) — the Feature 6 rationale is pending. Persistence and test strategy decisions are upcoming.
+- **Concepts explained:** Clicking a fragment link keeps the current cart in memory. Reload persistence and the resulting user-visible behavior can be verified separately.
+- **TODO:** Record the Feature 6 rationale, decide on cart persistence, and review the Vitest and Playwright coverage for Features 8 and 9.
+- **Skills used:** /review, /options
+
+## 2026-12-27 — Feature 6 Context and store rationale
+
+- **Did:** Recorded why the app uses React Context for the theme and Zustand for the cart and catalogue.
+- **Options considered:** React Context and a dedicated store. Considered update frequency, how many components use the state, and whether they need selective subscriptions. See `docs/context-api.md` and `docs/state-management.md`.
+- **Decision & justification:** The theme consists of a `dark` boolean and a `toggle` action. It changes infrequently and applies to the whole app, so React Context shares it with little boilerplate. Several components read the catalogue and cart quantities, and several update quantities. Zustand provides one source of truth, avoids duplicating product objects, and lets each component select only the state or action it needs.
+- **Concepts explained:** React Context consumers receive changes to the shared provider value. Zustand selectors let components subscribe to specific values.
+- **TODO:** Choose how the cart will be saved and restored for Feature 7.
