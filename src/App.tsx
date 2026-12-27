@@ -1,5 +1,8 @@
-import { useRef } from 'react';
+import Bag from './components/Bag';
+import DialogWindow from './components/DialogWindow';
+import Footer from './components/Footer';
 import Header from './components/Header';
+import Hero from './components/Hero';
 import { useTheme } from './context/ThemeContext';
 
 /**
@@ -13,15 +16,20 @@ import { useTheme } from './context/ThemeContext';
 export function App() {
   const { dark } = useTheme();
 
-  const bagHeading = useRef<HTMLHeadingElement>(null);
-
   return (
     <div
       id="top"
       data-theme={dark ? 'dark' : 'light'}
       className="min-h-screen bg-page font-body text-ink"
     >
-      <Header bagHeading={bagHeading} />
+      <Header />
+      <main className="mx-auto grid max-w-7xl items-start gap-7 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_322px] lg:px-12 lg:pt-10 xl:grid-cols-[minmax(0,1fr)_336px]">
+        <Hero />
+        <Bag />
+      </main>
+
+      <Footer />
+      <DialogWindow />
     </div>
   );
 }
