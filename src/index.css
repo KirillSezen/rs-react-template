@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap');
+@import 'tailwindcss';
+
+@theme inline {
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --color-page: var(--shop-page);
+  --color-surface: var(--shop-surface);
+  --color-soft: var(--shop-soft);
+  --color-line: var(--shop-line);
+  --color-ink: var(--shop-ink);
+  --color-muted: var(--shop-muted);
+  --color-accent: var(--shop-accent);
+  --color-button: var(--shop-button);
+  --color-button-hover: var(--shop-button-hover);
+}
+
+@layer base {
+  [data-theme] {
+    color-scheme: light;
+    --shop-page: #faf7f1;
+    --shop-surface: #fffdf8;
+    --shop-soft: #f2e9dc;
+    --shop-line: #e2d7c9;
+    --shop-ink: #30271f;
+    --shop-muted: #615449;
+    --shop-accent: #924b33;
+    --shop-button: #9a4a32;
+    --shop-button-hover: #803c29;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --shop-page: #211c19;
+    --shop-surface: #2b241f;
+    --shop-soft: #3b2e26;
+    --shop-line: #524439;
+    --shop-ink: #f8eee1;
+    --shop-muted: #d1bfb0;
+    --shop-accent: #f1aa8c;
+    --shop-button: #9a4a32;
+    --shop-button-hover: #a45036;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

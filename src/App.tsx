@@ -1,3 +1,10 @@
+import Bag from './components/Bag';
+import DialogWindow from './components/DialogWindow';
+import Footer from './components/Footer';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import { useTheme } from './context/ThemeContext';
+
 /**
  * Placeholder starting point.
  *
@@ -7,14 +14,22 @@
  * record each decision in CHANGELOG.md.
  */
 export function App() {
+  const { dark } = useTheme();
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <div
+      id="top"
+      data-theme={dark ? 'dark' : 'light'}
+      className="min-h-screen bg-page font-body text-ink"
+    >
+      <Header />
+      <main className="mx-auto grid max-w-7xl items-start gap-7 px-5 pt-8 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_322px] lg:px-12 lg:pt-10 xl:grid-cols-[minmax(0,1fr)_336px]">
+        <Hero />
+        <Bag />
+      </main>
+
+      <Footer />
+      <DialogWindow />
+    </div>
   );
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "id": 0,
+    "name": "Sunday Mug",
+    "category": "Ceramics",
+    "description": "Speckled stoneware in oat.",
+    "price": 24,
+    "alt": "Speckled cream mug on natural linen"
+  },
+  {
+    "id": 1,
+    "name": "Golden Hour Candle",
+    "category": "Scent",
+    "description": "Amber, cedar & a little vanilla.",
+    "price": 32,
+    "alt": "Lit candle in an amber glass jar"
+  },
+  {
+    "id": 2,
+    "name": "Stillwater Throw",
+    "category": "Textiles",
+    "description": "Soft woven cotton in sage.",
+    "price": 58,
+    "alt": "Folded sage green throw with fringe"
+  }
+]
