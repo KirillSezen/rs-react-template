@@ -30,7 +30,7 @@ function DialogWindow() {
     <div className="fixed inset-0 z-50 grid place-items-center p-4">
       <button
         type="button"
-        aria-label="Close bag summary"
+        aria-label="Close bag summary backdrop"
         tabIndex={-1}
         onClick={closeBag}
         className="fixed inset-0 bg-black/55"
