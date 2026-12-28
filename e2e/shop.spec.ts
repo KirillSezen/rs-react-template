@@ -60,9 +60,10 @@ test.describe('Shop key journeys', () => {
       version: 0,
     });
 
-    await page.goto('/about').catch(() => {});
-    await page.goto('/');
-    await page.reload();
+    await page.locator('a[href="#about"]').first().click();
+    await expect(page).toHaveURL(/#about$/u);
+    await expect(page.getByLabel('Go to your bag, 3 items')).toBeVisible();
+    await expect(bag.getByText('$80.00', { exact: true })).toBeVisible();
 
     await expect(page.getByLabel('Go to your bag, 3 items')).toBeVisible();
     await expect(
