@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import productsData from './products.json';
+import { persist } from 'zustand/middleware';
 
 export interface Product {
   id: number;
@@ -21,31 +22,39 @@ interface ProductsState {
   decrement: (id: number) => void;
 }
 
-export const useProductsStore = create<ProductsState>((set) => ({
-  products: productsData,
-  quantities: { 0: 1, 1: 1 },
-  isBagOpen: false,
-  openBag: () => set({ isBagOpen: true }),
-  closeBag: () => set({ isBagOpen: false }),
-  setQuantity: (id, qty) =>
-    set((state) => ({
-      quantities: {
-        ...state.quantities,
-        [id]: Math.max(0, qty),
-      },
-    })),
-  increment: (id) =>
-    set((state) => ({
-      quantities: {
-        ...state.quantities,
-        [id]: (state.quantities[id] ?? 0) + 1,
-      },
-    })),
-  decrement: (id) =>
-    set((state) => ({
-      quantities: {
-        ...state.quantities,
-        [id]: Math.max(0, (state.quantities[id] ?? 0) - 1),
-      },
-    })),
-}));
+export const useProductsStore = create<ProductsState>()(
+  persist(
+    (set) => ({
+      products: productsData,
+      quantities: { 0: 1, 1: 1 },
+      isBagOpen: false,
+      openBag: () => set({ isBagOpen: true }),
+      closeBag: () => set({ isBagOpen: false }),
+      setQuantity: (id, qty) =>
+        set((state) => ({
+          quantities: {
+            ...state.quantities,
+            [id]: Math.max(0, qty),
+          },
+        })),
+      increment: (id) =>
+        set((state) => ({
+          quantities: {
+            ...state.quantities,
+            [id]: (state.quantities[id] ?? 0) + 1,
+          },
+        })),
+      decrement: (id) =>
+        set((state) => ({
+          quantities: {
+            ...state.quantities,
+            [id]: Math.max(0, (state.quantities[id] ?? 0) - 1),
+          },
+        })),
+    }),
+    {
+      name: 'cart-storage',
+      partialize: (state) => ({ quantities: state.quantities }),
+    },
+  ),
+);
