@@ -58,3 +58,15 @@ export const useProductsStore = create<ProductsState>()(
     },
   ),
 );
+
+export const selectBagItems = (state: ProductsState) =>
+  state.products.filter((product) => (state.quantities[product.id] ?? 0) > 0);
+
+export const selectBagCount = (state: ProductsState) =>
+  selectBagItems(state).reduce((sum, product) => sum + state.quantities[product.id], 0);
+
+export const selectBagTotal = (state: ProductsState) =>
+  selectBagItems(state).reduce(
+    (sum, product) => sum + product.price * state.quantities[product.id],
+    0,
+  );
