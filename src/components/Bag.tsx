@@ -67,7 +67,7 @@ function Bag() {
                       {money.format(product.price * quantities[product.id])}
                     </span>
                   </div>
-                  <summary
+                  <fieldset
                     aria-label={`${product.name} quantity`}
                     className="mt-1.5 inline-flex items-center rounded-md border border-line"
                   >
@@ -118,7 +118,7 @@ function Bag() {
                         <path d="M12 5v14M5 12h14" />
                       </svg>
                     </button>
-                  </summary>
+                  </fieldset>
                 </div>
               </li>
             ))}
