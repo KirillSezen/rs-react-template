@@ -87,3 +87,30 @@
 - **Decision & justification:** The theme consists of a `dark` boolean and a `toggle` action. It changes infrequently and applies to the whole app, so React Context shares it with little boilerplate. Several components read the catalogue and cart quantities, and several update quantities. Zustand provides one source of truth, avoids duplicating product objects, and lets each component select only the state or action it needs.
 - **Concepts explained:** React Context consumers receive changes to the shared provider value. Zustand selectors let components subscribe to specific values.
 - **TODO:** Choose how the cart will be saved and restored for Feature 7.
+
+## 2026-12-28 — Feature 7 cart persistence
+
+- **Did:** Reviewed the Zustand persistence setup. In fresh jsdom instances of the built app, a saved cart restored three items and a $114.00 subtotal, the bag dialog started closed, and an emptied cart restored as empty. The saved state contained only `quantities`. Build and format passed. Lint reported component length warnings, and the Vitest smoke test still failed because it renders App without ThemeProvider.
+- **Options considered:** Zustand `persist` middleware, a manual store subscription, or a React hook. Compared where persistence lives, how state is restored, and what needs to be stored. See `docs/state-management.md`.
+- **Decision & justification:** I chose Zustand's `persist` middleware because persistence lives next to the data in the product store and works even when the store is updated outside React components. It handles serialization and loading. With `partialize`, I can save only `quantities` and leave transient UI state and static catalogue data out of storage.
+- **Concepts explained:** A fresh app instance restores the saved quantities and uses the store defaults for transient UI state.
+- **TODO:** Decide which cart behavior to test at the store and component levels. Verify a real page reload in Playwright.
+- **Skills used:** /options, /review
+
+## 2026-12-28 — Unit and Playwright test review
+
+- **Did:** Ran Vitest with coverage and headless Chromium against the production build. Vitest passed 9 tests and reported 100% statements, functions, and lines and 94.28% branches. Playwright passed 4 tests without retries using an independently started Vite preview after the runner stalled during its managed server shutdown on Windows. Build and format checks passed, and lint reported warnings.
+- **Options considered:** Reviewed store and component coverage and Playwright scenarios against Features 8 and 9. See the Vitest, React Testing Library, and Playwright resources in `docs/README.md`.
+- **Decision & justification:** Unresolved (not student's call) — the student has not recorded their rationale for the unit and E2E test strategies.
+- **Concepts explained:** Coverage measures execution. Assertions establish behavior. Reload persistence and navigation through the app should each have an observable assertion.
+- **TODO:** Verify the cart after a real navigation link, make the setup import independent of the checkout name, remove duplicate theme tests, and add assertions for the image behavior. Review selectors that currently have only test callers and the storage state created by the test reset.
+- **Skills used:** /review, /e2e-review
+
+## 2026-12-28 — Full assignment audit
+
+- **Did:** Reviewed all nine feature criteria and the listed penalties. The build, formatter, pre-commit hook, 9 Vitest tests, and 4 headless Playwright tests passed. Vitest reported 100% statements, functions, and lines and 94.28% branches. Lint reported warnings. Confirmed the portable Vitest import and Playwright navigation through the `#about` link. In fresh jsdom instances of the production build, the saved cart and the emptied cart both restored correctly.
+- **Options considered:** Reviewed the submission against the feature, technical, and penalty criteria in `docs/TASK.md`.
+- **Decision & justification:** The student asked to retain the existing test structure covered by the third finding in the previous review. The local branch starts from `state-management`. The remote PR and deployment could not be verified because GitHub was unreachable.
+- **Concepts explained:** The current Playwright spec verifies in-page navigation. A fresh app instance tests storage restoration independently of the anchor change.
+- **TODO:** Verify the PR base and live deployment link. The current Playwright suite no longer exercises a browser reload.
+- **Skills used:** /review, /e2e-review
